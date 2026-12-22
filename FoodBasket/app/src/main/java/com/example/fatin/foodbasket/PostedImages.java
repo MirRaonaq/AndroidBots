@@ -1,18 +1,25 @@
 package com.example.fatin.foodbasket;
 
 import android.content.Intent;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
-import android.view.Menu;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
 import com.firebase.ui.database.FirebaseRecyclerAdapter;
+import com.firebase.ui.database.FirebaseRecyclerOptions;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.squareup.picasso.Picasso;
+import android.util.Log;
+import android.widget.Toast;
 
 public class PostedImages extends AppCompatActivity {
     RecyclerView recyclerView;
@@ -33,29 +40,24 @@ public class PostedImages extends AppCompatActivity {
 
 
         databaseReference = FirebaseDatabase.getInstance().getReference("users").child("photos");
-        databaseReference.orderByChild("date");
-
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        return super.onCreateOptionsMenu(menu);
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-
+        FirebaseRecyclerOptions<Post> options = new FirebaseRecyclerOptions.Builder<Post>()
+                .setQuery(databaseReference, Post.class)
+                .setLifecycleOwner(this)
+                .build();
 
         FirebaseRecyclerAdapter<Post, PostImage> firebase_adapter = new FirebaseRecyclerAdapter<Post, PostImage>(
-                Post.class,
-                R.layout.single_post,
-                PostImage.class,
-                databaseReference) {
+                options) {
+            @NonNull
+            @Override
+            public PostImage onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+                return new PostImage(LayoutInflater.from(parent.getContext())
+                        .inflate(R.layout.single_post, parent, false));
+            }
 
             @Override
-            protected void populateViewHolder(PostImage viewHolder, Post model, int position) {
+            protected void onBindViewHolder(@NonNull PostImage viewHolder, int position, @NonNull Post model) {
                 final String postKey = getRef(position).getKey();
+                viewHolder.setListingDetails(model);
                 viewHolder.setDescription(model.getDescription());
                 viewHolder.setRoom(model.getBuildingName());
                 viewHolder.setBuildName(model.getRoomNum());
@@ -71,12 +73,14 @@ public class PostedImages extends AppCompatActivity {
                 });
             }
 
+            @Override
+            public void onError(@NonNull DatabaseError error) {
+                Log.w(TAG, "Could not load listings", error.toException());
+                Toast.makeText(PostedImages.this, R.string.listing_feed_unavailable, Toast.LENGTH_LONG).show();
+            }
+
         };
         recyclerView.setAdapter(firebase_adapter);
-    }
-
-    private void deactivateAccount() {
-        //Optional
     }
 
     public static class PostImage extends RecyclerView.ViewHolder{
@@ -95,6 +99,23 @@ public class PostedImages extends AppCompatActivity {
             TextView post_title = view.findViewById(R.id.post_description);
             post_title.setText("Description: "+_des);
         }
+        public void setListingDetails(Post post) {
+            setOptionalText(R.id.post_title, post.getTitle(), 0);
+            setOptionalText(R.id.post_category, post.getCategory(), R.string.listing_feed_category);
+            setOptionalText(R.id.post_food_notes, post.getFoodNotes(), R.string.listing_feed_food_notes);
+        }
+
+        private void setOptionalText(int id, String value, int format) {
+            TextView label = view.findViewById(id);
+            if (TextUtils.isEmpty(value)) {
+                label.setText("");
+                label.setVisibility(View.GONE);
+            } else {
+                label.setText(format == 0 ? value : view.getResources().getString(format, value));
+                label.setVisibility(View.VISIBLE);
+            }
+        }
+
         public void setBuildName(String build_name) {
             TextView post_title = view.findViewById(R.id.post_building_name);
             post_title.setText("Room#: "+build_name);

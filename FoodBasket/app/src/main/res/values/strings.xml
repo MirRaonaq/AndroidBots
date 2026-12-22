@@ -22,6 +22,30 @@
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="listing_take_photo">Take photo</string>
+    <string name="listing_choose_photo">Choose photo</string>
+    <string name="listing_title">Listing title</string>
+    <string name="listing_category">Category</string>
+    <string name="listing_description">Description</string>
+    <string name="listing_food_notes">Allergens, expiration, or food-safety notes (optional)</string>
+    <string name="listing_photo_required">Take or choose a photo before sharing.</string>
+    <string name="listing_fields_required">Enter a title, category, description, building, and room before sharing.</string>
+    <string name="listing_sign_in_required">Sign in before sharing a listing.</string>
+    <string name="listing_posting">Sharing listing...</string>
+    <string name="listing_post_failed">Could not share the listing. Please try again.</string>
+    <string name="listing_feed_category">Category: %1$s</string>
+    <string name="listing_feed_food_notes">Food notes: %1$s</string>
+    <string name="listing_feed_unavailable">Could not load listings. Check your connection and try again.</string>
+    <string name="listing_notification_channel">Listings</string>
+    <string name="listing_notification_posted">New post</string>
+    <string name="photo_unavailable">Could not open that photo. Take or choose another.</string>
+    <string name="draft_prompt_title">Draft a listing from this photo?</string>
+    <string name="draft_prompt_message">This sends the selected photo to OpenAI. Use a photo without private information, or enter the listing manually. Nothing is posted until you tap Share.</string>
+    <string name="draft_generate">Generate draft</string>
+    <string name="draft_manual">Enter manually</string>
+    <string name="draft_loading">Generating draft. You can keep editing.</string>
+    <string name="draft_unavailable">AI draft unavailable. Enter the listing manually.</string>
+    <string name="draft_review">Review the title, category, and description before sharing. Add pickup and any food notes yourself.</string>
 
 
 </resources>

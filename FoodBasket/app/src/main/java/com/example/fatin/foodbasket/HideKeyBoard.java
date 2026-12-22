@@ -13,8 +13,10 @@ public class HideKeyBoard {
         InputMethodManager inputMethodManager =
                 (InputMethodManager) activity.getSystemService(
                         Activity.INPUT_METHOD_SERVICE);
-        inputMethodManager.hideSoftInputFromWindow(
-                activity.getCurrentFocus().getWindowToken(), 0);
+        View focused = activity.getCurrentFocus();
+        if (inputMethodManager != null && focused != null) {
+            inputMethodManager.hideSoftInputFromWindow(focused.getWindowToken(), 0);
+        }
     }
 
     public static void hideKeyPad(View view, final Activity main3Activity) {

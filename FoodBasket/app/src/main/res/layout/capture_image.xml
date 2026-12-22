@@ -53,7 +53,34 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias="0.127" />
+            <TextView
+                android:id="@+id/draftStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@android:color/black" />
 
+            <EditText
+                android:id="@+id/listingTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:hint="@string/listing_title"
+                android:inputType="textCapSentences"
+                android:maxLength="80" />
+
+            <EditText
+                android:id="@+id/listingCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:hint="@string/listing_category"
+                android:inputType="textCapSentences"
+                android:maxLength="40" />
 
             <EditText
                 android:id="@+id/buildingName"
@@ -108,8 +135,8 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:ems="10"
-                android:hint="Description"
-                android:inputType="textPersonName"
+                android:hint="@string/listing_description"
+                android:inputType="textCapSentences|textMultiLine"
                 android:textColor="@android:color/black"
                 android:textColorHint="@android:color/background_dark"
                 android:textSize="24sp"
@@ -119,6 +146,15 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintVertical_bias="0.594" />
+
+            <EditText
+                android:id="@+id/foodNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:hint="@string/listing_food_notes"
+                android:inputType="textCapSentences|textMultiLine" />
 
             <Button
                 android:id="@+id/buttonShare"

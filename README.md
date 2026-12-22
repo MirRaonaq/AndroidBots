@@ -7,9 +7,9 @@
 
 Check out our landing page: http://mirraonaq.me/FoodBasket.github.io/
 
-Download Food Basket here: https://drive.google.com/open?id=1ibrk7oB18htScBndD93rBiTLHZGWd8M5
+Archived APK (does not include the current changes): https://drive.google.com/open?id=1ibrk7oB18htScBndD93rBiTLHZGWd8M5
 
-Note: Food Basket currently runs on Android API 21, 22, 23 (6.0), and 27 (8.1.0).  
+The current source builds for Android 6.0 (API 23) and newer and targets Android 15 (API 35).
 
 ### Project Description
 
@@ -61,7 +61,15 @@ https://www.youtube.com/watch?v=P9wT18X_buQ
 
 ### Run Food Basket
 
-**How to Run Food Basket (Computer -> Android Device)**
+**Local AI listing drafts (debug build)**
+
+1. Open `FoodBasket` in an Android Studio version that supports AGP 8.9, select JDK 17 for Gradle, and install Android SDK Platform 35, Build Tools 35.0.0, and Platform Tools. Point your ignored `FoodBasket\local.properties` at the SDK (Android Studio can set it), or set `ANDROID_HOME`. Run the debug build on an API 35 Google Play emulator or connected device. To build from PowerShell, set `JAVA_HOME` to your JDK 17 directory and run `.\gradlew.bat :app:assembleDebug` from `FoodBasket`.
+2. Set `OPENAI_API_KEY` in your local shell using your secret manager. Keep it out of source, Gradle properties, and the APK. From `FoodBasket`, run `python .\local_drafts\server.py` (Python 3.8+, no packages to install). The server binds to `127.0.0.1:8765`; optionally set `OPENAI_VISION_MODEL` to a vision model supporting structured outputs (default `gpt-4.1-mini`).
+3. With the device running, use `adb reverse tcp:8765 tcp:8765` (add `-s SERIAL` after `adb` if multiple devices are connected). In the app, sign in, open **Share**, and take a photo or use **Choose photo** in the menu. Tap **Generate draft** to send only the photo to OpenAI. Enter pickup details and any allergen, expiration, or food-safety notes yourself, then review and edit the proposed title, category, and description before tapping **Share**. If the draft server or API fails, fill in the same form manually.
+
+The local server does not publish listings or need Firebase credentials. For sign-in and test posts, register `com.example.fatin.foodbasket` in a Firebase test project you control, enable Email/Password sign-in, provision Realtime Database and Cloud Storage, and place the downloaded `google-services.json` in `FoodBasket\app\src\debug` (ignored by Git). This overrides the legacy project configuration for debug builds. Stop the draft server with Ctrl+C and remove device forwarding with `adb reverse --remove tcp:8765` when finished.
+
+**Archived APK instructions (not for current builds)**
 
 1. Download the latest APK above
 
@@ -81,23 +89,3 @@ You can also install Food Basket from the browser on your Android smartphone or 
 Open your browser, naviagte to this page, tap the download the APK above. You should then be able to see it downloading on the top bar of your device. Once it's downloaded, open Downloads , tap on the APK file, and tap Yes when prompted. The app will begin installing on your device.
 
 Note: If the app crashes after pressing "LOGIN" you need to update google play services in your phone. In this case launch the "Play Store" app which will prompt you to update play services.
-
-**How to Run Food Basket (Android Studio)**
-
-1.	First download Android Studio from here: https://developer.android.com/studio/index.html
-
-2.	Copy the repository link and paste into Android Studio version control then clone:
-
-![](images/one.png)
-![](images/two.png)
-
-3. Once gradle has finished building the project click the green play “Run” button. Then pick any virtual device as shown below:
-
-![](images/three.png)
-
-NOTE EMULATOR ONLY: The app might crash on API 25 or greater. When selecting a virtual device choose any API between 21, 22, 23, or 27. If the app crashes after pressing "LOGIN" you need to update google play services in the emulator. In this case launch the "Play Store" app which will prompt you to update play services.
-
-If you run into any gradle issues while building the project, click File>Sync Project with Gradle Files.
-
-Also, if you have an android device and would like to run the app, connect your phone to your computer. Then enable “USB debugging” from developer option in your phone. Click run and select your device on android studio. You can also download the apk file from the link provided. Before installing the apk, go to Settings>Security and enable "unknown sources"
-
