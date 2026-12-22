@@ -1,10 +1,9 @@
 package com.example.fatin.foodbasket;
 
-import android.Manifest;
 import android.app.ProgressDialog;
 import android.content.Intent;
-import android.support.annotation.NonNull;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -22,13 +21,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-import java.util.List;
-
-import pub.devrel.easypermissions.AfterPermissionGranted;
-import pub.devrel.easypermissions.AppSettingsDialog;
-import pub.devrel.easypermissions.EasyPermissions;
-
-public class MainActivity extends AppCompatActivity implements EasyPermissions.PermissionCallbacks {
+public class MainActivity extends AppCompatActivity {
 
 
     Button shareBtn =null;
@@ -89,7 +82,7 @@ public class MainActivity extends AppCompatActivity implements EasyPermissions.P
         shareBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                main2Activity();
+                startActivity(new Intent(MainActivity.this, ImageCapture.class));
                 Log.d("FoodBasket", "Share button pressed");
             }
         });
@@ -110,51 +103,6 @@ public class MainActivity extends AppCompatActivity implements EasyPermissions.P
 
 
     }
-
-    @AfterPermissionGranted(123)
-    private void main2Activity(){
-        String[] permissions = {Manifest.permission.CAMERA};
-        //If user allows permissions
-        if (EasyPermissions.hasPermissions(this,permissions)){
-            Log.d(TAG,"Already has permission");
-            Intent intent = new Intent(this,ImageCapture.class);
-            startActivity(intent);
-
-        }
-        //Request permission
-        else EasyPermissions.requestPermissions(this,"This app requires camera permission to take picture",
-                123,permissions);
-
-
-    }
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        EasyPermissions.onRequestPermissionsResult(requestCode,permissions,grantResults,this);
-
-    }
-    @Override
-    public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
-
-    }
-
-    @Override
-    public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
-        if (EasyPermissions.somePermissionPermanentlyDenied(this,perms)){
-            new AppSettingsDialog.Builder(this).build().show();
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode==AppSettingsDialog.DEFAULT_SETTINGS_REQ_CODE){
-
-        }
-    }
-
-
-
 
     /*@Override
     protected void onResume() {

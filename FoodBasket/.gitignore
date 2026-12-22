@@ -7,3 +7,5 @@
 /build
 /captures
 .externalNativeBuild
+/local_drafts/.env
+/local_drafts/__pycache__/

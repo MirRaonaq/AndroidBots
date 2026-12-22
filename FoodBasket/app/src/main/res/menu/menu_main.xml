@@ -3,10 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
         android:id="@+id/action_camera_cature"
-        android:title="camera"
+        android:title="@string/listing_take_photo"
         android:icon="@drawable/camera_capture2"
         app:showAsAction="always"
         />
-
+    <item
+        android:id="@+id/action_pick_photo"
+        android:title="@string/listing_choose_photo"
+        app:showAsAction="never" />
 
 </menu>

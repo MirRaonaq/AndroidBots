@@ -1,103 +1,79 @@
-# Team AndroidBots
-## Food Basket
+# Food Basket
 
-[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/AndroidBots/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+Food Basket is an Android app for sharing surplus food and useful items with people nearby. A person posting an item adds a photo, description, and pickup details; others can browse and claim it.
 
-![](images/logo.png)
+- **Landing page:** [mirraonaq.com/FoodBasket.github.io](https://www.mirraonaq.com/FoodBasket.github.io/)
+- **Android source:** [MirRaonaq/AndroidBots](https://github.com/MirRaonaq/AndroidBots)
+- **Project status:** The modernized Android app and photo-based AI draft feature are in [PR #166](https://github.com/MirRaonaq/AndroidBots/pull/166). The changes are not merged into the default branch and no updated APK has been released. [Older releases](https://github.com/MirRaonaq/AndroidBots/releases) are historical and do not contain these changes.
 
-Check out our landing page: http://mirraonaq.me/FoodBasket.github.io/
+## What the app does
 
-Download Food Basket here: https://drive.google.com/open?id=1ibrk7oB18htScBndD93rBiTLHZGWd8M5
+Posters can photograph surplus food or useful items, add a description and pickup location, and share the listing. Other users can view and claim nearby listings. Follow safe-sharing practices: do not post partially eaten food, leave items in a clean and accessible place, and provide accurate pickup details.
 
-Note: Food Basket currently runs on Android API 21, 22, 23 (6.0), and 27 (8.1.0).  
+The optional AI feature sends a selected photo to OpenAI through a local-only bridge and suggests a title, category, and short description. The person posting reviews and can edit those suggestions before sharing; nothing is posted automatically. Pickup information, allergens, expiration, and food-safety details remain user-entered. When AI drafting is unavailable, the normal manual form remains available.
 
-### Project Description
+## Run Food Basket
 
-Food Basket is for free food and items.
+### Requirements
 
-Suppose you are at an event and at the end there are pizza slices left. Instead of it going to waste, you can share the food with the community or people near you. Food Basket allows you to snap a picture of the food, then give a description, such as building, room number, and quantity. Date and time will automaically be implemented when a user shares their food or item. Users nearby will have the chance to claim it. This same process also works with unwanted items such as furniture, books, and more.
+- Android Studio with JDK 17
+- Android SDK Platform 35 and Build Tools 35.0.0
+- An API 35 Google Play emulator or a compatible Android device (minimum API 23)
+- Python 3.8 or later for the optional AI draft bridge
+- Android Platform Tools (`adb`)
 
+### Build the debug app
 
-- No "half eaten food" meaning no food that someone has taken a bite out of
-- Leave food in a sanitary area
-- Should be left in an area accessible by other users
+Open the `FoodBasket` directory in Android Studio and let it configure the SDK, or set `JAVA_HOME` to JDK 17 and configure the ignored `FoodBasket\local.properties` file to point to your Android SDK. From PowerShell:
 
-### User Story
+```powershell
+cd FoodBasket
+.\gradlew.bat :app:assembleDebug
+```
 
-"I want free food"
+The debug APK is written to `FoodBasket\app\build\outputs\apk\debug\app-debug.apk`.
 
-"I have fresh food that nobody wants and I don't want to throw it away."
+### Try AI listing drafts locally (optional)
 
-"I have a chair that I don't need it but it could be useful for someone else."
+The draft service binds to `127.0.0.1:8765`; the API key stays in the local environment, not in the Android app or repository. Open PowerShell in `FoodBasket`, set `OPENAI_API_KEY` using your local secret manager, then run:
 
-"There's always leftovers food after the event, someone must want it."
+```powershell
+python .\local_drafts\server.py
+```
 
-### MVP(Minimum Viable Product)
+Python's standard library is sufficient; no packages need to be installed. The default model is `gpt-4.1-mini`; optionally set `OPENAI_VISION_MODEL` to a vision-capable model that supports structured outputs.
 
-Food Basket is an android app that helps users share and claim foods or items. A user would be able to snap a picture of the food or item. Then, the user will provide a description , along with the building and room number in which the food or item is located in. Date and time will automaically be implemented when a user shares their food or item. Users will be able to view or claim the food or item in the claim page.
+With the debug app running on your device or emulator, open a second terminal and run:
 
-### Add-on Features:
+```powershell
+adb reverse tcp:8765 tcp:8765
+```
 
-1. Ability to moderate fraud/fake activities. Such as users can report other users for fake or absurd content.
+Sign in, open **Share**, take or choose a photo, then tap **Generate draft**. Review and edit the title, category, and description, enter pickup and food-safety details yourself, and tap **Share** only when ready. If AI generation fails, complete the form manually. Stop the server with Ctrl+C and remove the device port forwarding when finished:
 
-2. Users will be limited to the amount of times they can claim an item or food
+```powershell
+adb reverse --remove tcp:8765
+```
 
-3. Users can filter the list to food or items
+### Firebase test project
 
-4. Ability to use within a group instead or location. For example to only share location of food or item within a dorm hall or with a group of friends.
+The local draft server does not need Firebase credentials and cannot publish a listing. To test sign-in and posting, create a Firebase project you control, register package `com.example.fatin.foodbasket`, enable Email/Password authentication, and configure Realtime Database and Cloud Storage. Put that project's `google-services.json` in `FoodBasket\app\src\debug`; this local configuration is ignored by Git.
 
+### Run tests
 
-**Prototype**:
-https://www.youtube.com/watch?v=X_XTFI-sr04
+From `FoodBasket`, run the local bridge tests with:
 
-**Alpha Release**:
-https://www.youtube.com/watch?v=XYYHNZdhbGs&t=2s
+```powershell
+python .\local_drafts\test_server.py
+```
 
-**Beta Release**:
-https://www.youtube.com/watch?v=iSJF_6s901c&t=2s
+Run Android unit tests with `.\gradlew.bat :app:testDebugUnitTest`. With a device or emulator connected, run instrumentation tests using `.\gradlew.bat :app:connectedDebugAndroidTest`.
 
-**Official Release**:
-https://www.youtube.com/watch?v=P9wT18X_buQ
+## Project history
 
-### Run Food Basket
+These videos document earlier prototypes and releases; they are not current downloads:
 
-**How to Run Food Basket (Computer -> Android Device)**
-
-1. Download the latest APK above
-
-2. Before you can install the APK on your phone you will need to make sure that third-party apps are allowed on your device. Go to Menu > Settings > Security > and check Unknown Sources to allow your phone to install apps from sources other than the Google Play Store.
-
-3. Once you've downloaded the APK file on your computer, connect your device to your computer. At this point, you may be asked if you want to charge your phone or connect it as a 'media device.' Choose Media device.
-
-4. Find your phone's folder on your computer. It will be in 'My Computer' or 'Computer' on Windows (PC). Then, copy the APK file into a folder of your choice in your Android smartphone. You will now be able to search for the file location in the My files folder of your device. Find the APK file, tap it, then hit Install.
-
-Note: If the app crashes after pressing "LOGIN" you need to update google play services in the emulator. In this case launch the "Play Store" app which will prompt you to update play services.
-
-
-**How to Run Food Basket (Android Device)**
-
-You can also install Food Basket from the browser on your Android smartphone or tablet. 
-
-Open your browser, naviagte to this page, tap the download the APK above. You should then be able to see it downloading on the top bar of your device. Once it's downloaded, open Downloads , tap on the APK file, and tap Yes when prompted. The app will begin installing on your device.
-
-Note: If the app crashes after pressing "LOGIN" you need to update google play services in your phone. In this case launch the "Play Store" app which will prompt you to update play services.
-
-**How to Run Food Basket (Android Studio)**
-
-1.	First download Android Studio from here: https://developer.android.com/studio/index.html
-
-2.	Copy the repository link and paste into Android Studio version control then clone:
-
-![](images/one.png)
-![](images/two.png)
-
-3. Once gradle has finished building the project click the green play “Run” button. Then pick any virtual device as shown below:
-
-![](images/three.png)
-
-NOTE EMULATOR ONLY: The app might crash on API 25 or greater. When selecting a virtual device choose any API between 21, 22, 23, or 27. If the app crashes after pressing "LOGIN" you need to update google play services in the emulator. In this case launch the "Play Store" app which will prompt you to update play services.
-
-If you run into any gradle issues while building the project, click File>Sync Project with Gradle Files.
-
-Also, if you have an android device and would like to run the app, connect your phone to your computer. Then enable “USB debugging” from developer option in your phone. Click run and select your device on android studio. You can also download the apk file from the link provided. Before installing the apk, go to Settings>Security and enable "unknown sources"
-
+- [Prototype](https://www.youtube.com/watch?v=X_XTFI-sr04)
+- [Alpha](https://www.youtube.com/watch?v=XYYHNZdhbGs&t=2s)
+- [Beta](https://www.youtube.com/watch?v=iSJF_6s901c&t=2s)
+- [Original release](https://www.youtube.com/watch?v=P9wT18X_buQ)

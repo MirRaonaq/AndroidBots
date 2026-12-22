@@ -1,8 +1,9 @@
 package com.example.fatin.foodbasket;
 
-import android.widget.ImageView;
-
 public class Post {
+    private String title;
+    private String category;
+    private String foodNotes;
     private String description;
     private String roomNum;
     private String buildingName;
@@ -20,6 +21,30 @@ public class Post {
 
     public Post() {
 
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getFoodNotes() {
+        return foodNotes;
+    }
+
+    public void setFoodNotes(String foodNotes) {
+        this.foodNotes = foodNotes;
     }
 
     public String getDescription() {
